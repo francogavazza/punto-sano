@@ -1084,6 +1084,7 @@ function cartWhatsappUrl(){return 'https://wa.me/'+SHOP.whatsapp+'?text='+encode
   if(start===null)start=now;
   const bounds=cover.getBoundingClientRect(),title=heading.getBoundingClientRect(),elapsed=now-start;let x,y;
   if(reduced.matches){revealAll();bee.style.opacity='1';bee.style.transform='translate('+(title.right-bounds.left-28)+'px,'+Math.max(0,title.top-bounds.top-26)+'px)';pen.style.opacity='0';return}
+  if(!cover.offsetParent||getComputedStyle(bee).display==='none'){revealAll();return}
   if(document.getElementById('home').hidden||document.hidden){requestAnimationFrame(frame);return}
   if(elapsed<titleTime){
    const index=Math.min(brand.length-1,Math.floor(elapsed/200));
@@ -1218,6 +1219,7 @@ function cartWhatsappUrl(){return 'https://wa.me/'+SHOP.whatsapp+'?text='+encode
  function frame(t){
   requestAnimationFrame(frame);
   if(document.hidden||document.getElementById('home').hidden)return;
+  {var tr=tile.getBoundingClientRect();if(tr.bottom<-50||tr.top>innerHeight+50)return;}
   if(!sw){size();if(!sw)return}
   var T=reduce.matches?0:t/1000,cx=sw*.2+sw*.51,cupY=sw*UP+sw*.53,rise=sw*(UP+.48),top=sw*UP;
   // 1) forma del vapor, opaca, con bordes suaves
@@ -1529,9 +1531,10 @@ html body:not(#nx) .hero-collections#categorias .collection-tile .promo-collecti
 html body:not(#nx) .hero-collections#categorias .collection-tile .promo-collection{background-position:center center!important}
 html body:not(#nx) .hero-collections#categorias .collection-tile .promo-collection{background-position:center 12%!important}
 html body:not(#nx) .hero-media{width:140px!important;height:140px!important}html body:not(#nx) .cover-heading h1{font-size:38px!important}html body:not(#nx) #categorias.hero-collections{margin-top:20px!important}html body .mascot-lane{position:relative!important;margin:24px auto 8px!important;max-width:760px}
-@keyframes mateLoopPS{0%{left:0;transform:scaleX(1)}49.9%{left:calc(100% - 60px);transform:scaleX(1)}50%{left:calc(100% - 60px);transform:scaleX(-1)}99.9%{left:0;transform:scaleX(-1)}100%{left:0;transform:scaleX(1)}}html body .mascot-lane .walking-mate{animation:mateLoopPS 16s linear infinite!important;top:auto!important}
+@keyframes mateLoopPS{0%{transform:translateX(0) scaleX(1)}49.9%{transform:translateX(var(--mate-run,280px)) scaleX(1)}50%{transform:translateX(var(--mate-run,280px)) scaleX(-1)}99.9%{transform:translateX(0) scaleX(-1)}100%{transform:translateX(0) scaleX(1)}}html body .mascot-lane .walking-mate{animation:mateLoopPS 16s linear infinite!important;top:auto!important;left:0!important;will-change:transform}
 html body .hero-media,html body .hero-media img{filter:none!important}
 html body:not(#nx) section#home .hero2{padding-top:28px!important}
+html body:not(#nx) section#home .hero2{padding-top:18px!important;padding-bottom:0!important;min-height:0!important}html body:not(#nx) section#home .hero-copy,html body:not(#nx) section#home .general-title{margin-bottom:0!important;padding-bottom:0!important;min-height:0!important}html body:not(#nx) #categorias.hero-collections{margin-top:14px!important}
 </style>
 <script>
 /* Confituras navideñas: título, precio por kilo y la nota de compra mínima abajo */
@@ -1542,4 +1545,4 @@ function applyNavidad(){if(location.hash!=='#navidad')return;document.getElement
 function applyPandulce(){if(location.hash!=='#pandulce')return;document.getElementById('catalogTitle').textContent='Pan dulce';document.getElementById('catalogIntro').textContent='Elegí tu pan dulce. Cada uno pesa aproximadamente más de medio kilo.';document.getElementById('photoNote').textContent='Precios a confirmar.';document.title='Punto Sano'}
 window.addEventListener('hashchange',applyPandulce);applyPandulce();
 </script>
-</body></html>
+<script>(function(){function f(){var l=document.querySelector('.mascot-lane'),m=document.querySelector('.walking-mate');if(l&&m)l.style.setProperty('--mate-run',Math.max(0,l.clientWidth-(m.offsetWidth||60))+'px')}addEventListener('load',f);addEventListener('resize',f);f()})();</script></body></html>
